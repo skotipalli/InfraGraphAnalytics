@@ -1,0 +1,1 @@
+"""InfraGraphAnalytics test suite."""

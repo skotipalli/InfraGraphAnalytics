@@ -1,0 +1,458 @@
+id,incident_id,resolution_summary,resolution_steps,root_cause_category,preventive_actions,resolved_by
+res-001,inc-001,Increased database connection pool size and optimized slow queries,"1. Identified slow queries using pg_stat_statements
+2. Added indexes to frequently queried columns
+3. Increased max_connections from 100 to 200
+4. Implemented connection pooling with PgBouncer
+5. Verified connection pool utilization normalized",capacity,Implement query timeout limits and connection pool monitoring alerts,Sarah Chen
+res-002,inc-002,Replaced failed Redis node and adjusted memory limits,"1. Identified OOM condition on Redis node via CloudWatch
+2. Initiated cluster failover to healthy nodes
+3. Replaced failed node with new instance
+4. Increased memory limits from 32GB to 64GB
+5. Implemented session object size limits",capacity,Add memory pressure alerts and implement session size limits,Mike Johnson
+res-003,inc-003,Fixed memory leak in payment service and deployed patched version,"1. Identified memory leak in connection handling code
+2. Created hotfix branch and patched code
+3. Deployed v3.2.1 with fix
+4. Monitored memory usage for 2 hours
+5. Confirmed leak resolved",bug,Add memory leak detection in CI pipeline and runtime monitoring,Lisa Wang
+res-004,inc-004,Reverted Elasticsearch refresh interval to default setting,"1. Checked Elasticsearch cluster settings
+2. Found refresh_interval set to 30s instead of 1s
+3. Reverted refresh_interval to default
+4. Forced index refresh to clear backlog
+5. Verified search results updating in real-time",config_change,Add configuration drift detection for Elasticsearch settings,Emma Davis
+res-005,inc-005,Updated security group rules to allow ALB health checks,"1. Identified blocked security group rule in VPC flow logs
+2. Traced rule change to automated security scanner
+3. Updated security group to allow health check traffic
+4. Verified all targets healthy in ALB console
+5. Added rule to security scanner exceptions",config_change,Implement security group change validation before apply,John Smith
+res-006,inc-006,Cleared RabbitMQ queue backlog and increased queue limits,"1. Identified queue overflow condition
+2. Scaled up consumer instances to process backlog
+3. Increased queue size limits from 10000 to 50000
+4. Added dead letter queue for failed messages
+5. Verified inventory sync completed successfully",capacity,Implement queue depth monitoring and auto-scaling consumers,Tom Brown
+res-007,inc-007,Implemented rate limiting backoff and switched email providers temporarily,"1. Identified SendGrid rate limiting
+2. Implemented exponential backoff retry logic
+3. Temporarily routed traffic to backup provider
+4. Worked with SendGrid to increase rate limits
+5. Implemented email batching for bulk sends",external,Add multi-provider failover and rate limit monitoring,Tom Brown
+res-010,inc-010,Updated CloudFront invalidation patterns to match new URL structure,"1. Reviewed invalidation request logs
+2. Found wildcard pattern incompatible with new paths
+3. Updated invalidation pattern to match new structure
+4. Created manual invalidation for affected paths
+5. Verified new images serving correctly",config_change,Implement automated invalidation testing after URL changes,Mike Johnson
+res-011,inc-011,Patched sidecar memory leak and implemented resource quotas,"1. Identified memory growth in Envoy sidecar containers
+2. Found bug in Istio version causing leak
+3. Upgraded Istio to patched version
+4. Set memory limits on sidecar containers
+5. Verified memory usage stable after upgrade",bug,Add sidecar container resource monitoring,Platform Engineering
+res-012,inc-012,Manually renewed SSL certificate and fixed automation,"1. Generated new certificate via ACM
+2. Deployed certificate to partner API endpoint
+3. Identified automation gap for partner domain
+4. Added partner domain to certificate renewal automation
+5. Verified certificate chain valid",config_change,Implement certificate expiration monitoring for all domains,Security Team
+res-013,inc-013,Blocked attacking IPs and enhanced fraud detection rules,"1. Identified attack pattern in fraud detection logs
+2. Blocked attacking IP ranges at WAF level
+3. Added CAPTCHA for suspicious transactions
+4. Enhanced velocity checking rules
+5. Notified affected customers and reset passwords",external,Implement real-time fraud alerting and automated IP blocking,Security Team
+res-014,inc-014,Resolved Consul leader election and stabilized cluster,"1. Identified split-brain condition in Consul cluster
+2. Stopped non-leader nodes
+3. Cleared Raft state on affected nodes
+4. Restarted nodes and verified cluster convergence
+5. Confirmed config service availability restored",bug,Add Consul cluster health monitoring and alerts,Platform Engineering
+res-015,inc-015,Implemented shipping API failover and caching,"1. Confirmed third-party API degradation
+2. Enabled cached shipping rates for affected regions
+3. Implemented circuit breaker for shipping API
+4. Added fallback to flat-rate shipping
+5. Verified checkout flow operational",external,Add shipping API health monitoring and automated failover,Logistics Team
+res-016,inc-016,Mitigated DDoS attack and scaled infrastructure,"1. Enabled AWS Shield Advanced
+2. Increased WAF rate limits
+3. Scaled web server fleet from 4 to 8 instances
+4. Enabled CloudFront caching for dynamic content
+5. Attack traffic dropped after 2 hours",external,Implement auto-scaling based on request rate and DDoS detection,John Smith
+res-017,inc-017,Rolled back deployment and fixed backward compatibility issue,"1. Identified breaking API change in payment service
+2. Rolled back to previous version
+3. Fixed API to maintain backward compatibility
+4. Re-deployed with fix
+5. Verified checkout flow operational",bug,Implement API contract testing in CI pipeline,Backend Engineering
+res-018,inc-018,Updated network ACL to allow MongoDB connections,"1. Reviewed VPC flow logs for blocked traffic
+2. Identified ACL change blocking MongoDB port
+3. Updated ACL to allow MongoDB traffic
+4. Verified application connectivity restored
+5. Added ACL rule documentation",config_change,Implement network ACL change review process,Sarah Chen
+res-019,inc-019,Deployed updated JWT signing keys to all service instances,"1. Identified key rotation failure
+2. Manually rotated JWT signing key
+3. Deployed new key to all instances
+4. Invalidated old sessions
+5. Verified authentication working",config_change,Implement key rotation verification across all instances,Security Team
+res-020,inc-020,Adjusted rate limiter configuration for burst traffic,"1. Reviewed rate limiter logs
+2. Identified burst traffic pattern from partners
+3. Implemented token bucket algorithm
+4. Increased burst allowance for verified partners
+5. Verified partner integrations functional",config_change,Implement partner-specific rate limit profiles,Integration Team
+res-021,inc-021,Increased Prometheus memory and reduced metric cardinality,"1. Identified high cardinality metrics causing OOM
+2. Dropped high cardinality labels
+3. Increased Prometheus memory to 16GB
+4. Implemented recording rules for expensive queries
+5. Verified metrics collection restored",capacity,Implement metric cardinality alerts and recording rules,SRE Team
+res-022,inc-022,Increased Lambda concurrency and optimized processing,"1. Identified Lambda throttling in CloudWatch
+2. Requested concurrency limit increase
+3. Optimized Lambda cold start time
+4. Implemented batch processing for orders
+5. Verified queue depth normalized",capacity,Implement Lambda concurrency monitoring and auto-scaling,Backend Engineering
+res-023,inc-023,Restored IAM policy for image upload permissions,"1. Identified missing IAM permissions
+2. Found policy removed during security audit
+3. Restored upload permissions with least privilege
+4. Tested image upload functionality
+5. Added policy to protected resources list",config_change,Implement IAM policy change notifications,Media Team
+res-024,inc-024,Fixed memory leak in cart service session handling,"1. Identified memory growth pattern in heap dump
+2. Found session objects not being garbage collected
+3. Fixed session cleanup logic
+4. Deployed patched version
+5. Verified memory usage stable",bug,Add memory profiling to CI pipeline,Backend Team
+res-025,inc-025,Restored S3 backup permissions and re-ran backup job,"1. Identified S3 bucket policy change
+2. Restored backup role permissions
+3. Re-ran nightly backup job
+4. Verified backup completed successfully
+5. Added backup job monitoring",config_change,Implement backup job success monitoring and alerting,Sarah Chen
+res-026,inc-026,Increased Prometheus query timeout and optimized queries,"1. Identified slow Prometheus queries
+2. Increased Grafana query timeout
+3. Optimized recording rules for dashboard queries
+4. Added query caching
+5. Verified dashboards loading normally",capacity,Implement dashboard query performance monitoring,SRE Team
+res-027,inc-027,Increased NAT Gateway bandwidth and implemented throttling,"1. Identified NAT Gateway bandwidth saturation
+2. Increased NAT Gateway capacity
+3. Implemented outbound request throttling
+4. Prioritized webhook traffic
+5. Verified webhook delivery rates normalized",capacity,Implement NAT Gateway bandwidth monitoring,Integration Team
+res-028,inc-028,Replaced failed Elasticsearch node and rebalanced shards,"1. Identified failed node in cluster health
+2. Replaced failed node with new instance
+3. Forced shard reallocation
+4. Waited for shard recovery
+5. Verified cluster green status",capacity,Implement Elasticsearch node health monitoring,Search Team
+res-029,inc-029,Updated tax rate database with Q1 2024 rates,"1. Identified outdated tax rates
+2. Downloaded updated rates from tax authority
+3. Applied rate updates to tax database
+4. Verified calculations for affected jurisdictions
+5. Communicated with finance team",config_change,Implement automated tax rate update notifications,Finance Team
+res-030,inc-030,Renewed Git repository access token for ArgoCD,"1. Identified expired token in ArgoCD logs
+2. Generated new repository access token
+3. Updated ArgoCD secret with new token
+4. Verified sync operations resumed
+5. Set up token expiration monitoring",config_change,Implement service token expiration monitoring,Platform Engineering
+res-031,inc-031,Renewed Twilio API credentials and updated configuration,"1. Identified expired credentials in error logs
+2. Regenerated Twilio API credentials
+3. Updated secrets in Vault
+4. Restarted SMS service
+5. Verified SMS delivery operational",config_change,Implement third-party credential expiration alerts,Communications Team
+res-032,inc-032,Re-deployed ML model with corrected file and verified integrity,"1. Identified corrupted model file
+2. Retrieved correct model from artifact repository
+3. Re-deployed model to serving infrastructure
+4. Verified model predictions accurate
+5. Added model file integrity checks",bug,Implement model artifact integrity verification,ML Team
+res-033,inc-033,Switched DynamoDB to on-demand capacity for flash sale,"1. Identified provisioned capacity throttling
+2. Switched to on-demand capacity mode
+3. Verified throttling stopped
+4. Monitored throughout sale period
+5. Reverted to provisioned after sale",capacity,Implement automatic capacity scaling during known events,Backend Engineering
+res-034,inc-034,Restored Vault policy and implemented policy backup,"1. Identified missing Vault policy
+2. Restored policy from backup
+3. Verified application access restored
+4. Implemented policy version control
+5. Added policy change audit logging",config_change,Implement Vault policy change controls and backup,Security Team
+res-035,inc-035,Optimized ticket table queries and added indexes,"1. Identified slow queries on tickets table
+2. Analyzed query execution plans
+3. Added indexes for common query patterns
+4. Implemented query result caching
+5. Verified portal response time improved",capacity,Implement database query performance monitoring,Support Team
+res-036,inc-036,Restarted Celery beat scheduler and added monitoring,"1. Identified crashed Celery beat process
+2. Restarted Celery beat with supervisor
+3. Verified scheduled jobs executing
+4. Added process health monitoring
+5. Implemented automatic restart on failure",bug,Implement scheduler process monitoring and auto-restart,Platform Team
+res-037,inc-037,Fixed Kafka consumer group and implemented exactly-once processing,"1. Identified consumer rebalancing causing loss
+2. Configured consumer group stability
+3. Implemented idempotent processing
+4. Replayed lost events from Kafka
+5. Verified data completeness",bug,Implement Kafka consumer lag monitoring and alerting,Analytics Team
+res-038,inc-038,Fixed S3 static website configuration and verified routing,"1. Identified website hosting misconfiguration
+2. Corrected index and error document settings
+3. Verified DNS routing correct
+4. Tested documentation site access
+5. Added configuration monitoring",config_change,Implement static website configuration monitoring,Developer Relations
+res-039,inc-039,Fixed ECR VPC endpoint configuration and tested pulls,"1. Identified VPC endpoint misconfiguration
+2. Corrected endpoint policy
+3. Tested image pulls from ECR
+4. Verified deployments proceeding
+5. Added endpoint connectivity monitoring",config_change,Implement VPC endpoint health monitoring,Platform Engineering
+res-040,inc-040,Cleared Elasticsearch indexing backlog and increased capacity,"1. Identified Elasticsearch disk pressure
+2. Expanded disk storage on data nodes
+3. Cleared indexing backlog
+4. Optimized index settings for throughput
+5. Verified log ingestion normalized",capacity,Implement Elasticsearch disk and indexing rate monitoring,SRE Team
+res-041,inc-041,AWS resolved network issue affecting cross-AZ traffic,AWS infrastructure issue - no customer action required. AWS resolved within SLA.,external,Monitor AWS health dashboard for regional issues,Network Operations
+res-042,inc-042,Invalidated price cache and implemented cache consistency,"1. Identified stale cache entries
+2. Implemented cache invalidation on price update
+3. Cleared all price caches
+4. Verified prices consistent across systems
+5. Added cache consistency monitoring",bug,Implement distributed cache invalidation and monitoring,Pricing Team
+res-043,inc-043,Renewed Firebase credentials and updated mobile configuration,"1. Identified expired Firebase credentials
+2. Generated new credentials in Firebase console
+3. Updated mobile app configuration
+4. Released app update with new credentials
+5. Verified push notifications working",config_change,Implement third-party credential rotation automation,Mobile Team
+res-044,inc-044,Fixed SFTP connection pool and increased pool size,"1. Identified connection pool exhaustion
+2. Fixed connection leak in SFTP client
+3. Increased pool size from 5 to 20
+4. Implemented connection timeout
+5. Verified inventory sync operational",bug,Implement connection pool monitoring and leak detection,Logistics Team
+res-045,inc-045,Fixed async audit writer and implemented backpressure,"1. Identified message drops under load
+2. Implemented backpressure handling
+3. Added message persistence buffer
+4. Replayed missed audit events
+5. Verified audit log completeness",bug,Implement audit log completeness monitoring,Compliance Team
+res-046,inc-046,Increased CoreDNS memory limits and replica count,"1. Identified CoreDNS memory pressure
+2. Increased memory limits to 512MB
+3. Scaled CoreDNS to 5 replicas
+4. Verified DNS resolution stable
+5. Added DNS latency monitoring",capacity,Implement DNS query rate and latency monitoring,Network Operations
+res-047,inc-047,Optimized report queries and implemented query caching,"1. Identified expensive join operations
+2. Created materialized views for common reports
+3. Implemented query result caching
+4. Set appropriate query timeouts
+5. Verified reports completing successfully",capacity,Implement report query performance monitoring,Analytics Team
+res-048,inc-048,Worked with payment gateway to resolve latency issues,"1. Confirmed external gateway latency
+2. Opened support ticket with payment provider
+3. Implemented increased timeout temporarily
+4. Gateway resolved infrastructure issue
+5. Verified latency normalized",external,Implement payment gateway latency monitoring and alerts,Payments Team
+res-049,inc-049,Released state lock and implemented lock timeout,"1. Identified orphaned state lock
+2. Manually released lock via terraform force-unlock
+3. Implemented state lock timeout of 30 minutes
+4. Added lock holder identification
+5. Verified terraform operations proceeding",bug,Implement terraform state lock monitoring,DevOps Team
+res-050,inc-050,Scaled indexer capacity and implemented bulk indexing optimization,"1. Identified indexer throughput bottleneck
+2. Scaled indexer from 2 to 6 workers
+3. Implemented bulk indexing API
+4. Processed indexing backlog
+5. Verified search index current",capacity,Implement search indexer throughput monitoring,Search Team
+res-051,inc-051,Renewed Istio webhook certificate and implemented rotation,"1. Identified expired webhook certificate
+2. Manually renewed certificate
+3. Restarted webhook pods
+4. Verified sidecar injection working
+5. Implemented automatic certificate rotation",config_change,Implement service mesh certificate monitoring,Platform Engineering
+res-052,inc-052,Optimized data export and implemented streaming,"1. Identified memory exhaustion on large exports
+2. Implemented streaming data export
+3. Added pagination for large datasets
+4. Verified GDPR exports completing
+5. Met compliance deadline",capacity,Implement export job resource monitoring,Compliance Team
+res-053,inc-053,Fixed Kong plugin causing connection issues,"1. Identified faulty plugin configuration
+2. Disabled problematic plugin temporarily
+3. Fixed plugin configuration
+4. Re-enabled plugin with correct settings
+5. Verified connections stable",bug,Implement API gateway plugin testing in staging,Platform Team
+res-054,inc-054,Increased batch job memory and optimized data processing,"1. Identified memory growth during processing
+2. Increased container memory to 32GB
+3. Implemented chunked data processing
+4. Added memory checkpointing
+5. Verified batch jobs completing",capacity,Implement batch job resource trend monitoring,Data Engineering
+res-055,inc-055,Cleared SSL session cache and optimized cache settings,"1. Identified SSL session cache overflow
+2. Cleared session cache
+3. Increased cache size
+4. Optimized session timeout settings
+5. Verified TLS handshakes successful",capacity,Implement SSL session cache monitoring,Security Team
+res-056,inc-056,Corrected Jaeger sampling rate configuration,"1. Identified incorrect sampling rate
+2. Updated sampling configuration to 10%
+3. Restarted Jaeger collectors
+4. Verified traces appearing in UI
+5. Added sampling rate monitoring",config_change,Implement distributed tracing health monitoring,SRE Team
+res-057,inc-057,Disabled debug logging and rotated database credentials,"1. Identified debug logging in production
+2. Disabled debug logging
+3. Rotated database credentials
+4. Reviewed logs for exposure
+5. Implemented log sanitization",human_error,Implement log level enforcement in production,Security Team
+res-058,inc-058,Fixed SPF/DKIM configuration after DNS change,"1. Identified email authentication failures
+2. Updated SPF record in DNS
+3. Regenerated DKIM keys
+4. Updated DKIM DNS records
+5. Verified email deliverability improved",config_change,Implement email authentication monitoring,Communications Team
+res-059,inc-059,Fixed metrics server and increased resources,"1. Identified metrics server resource constraints
+2. Increased metrics server resources
+3. Optimized metric collection interval
+4. Verified HPA receiving metrics
+5. Confirmed autoscaling operational",capacity,Implement metrics server health monitoring,Platform Engineering
+res-060,inc-060,Optimized S3 replication and resolved backlog,"1. Identified large file replication bottleneck
+2. Enabled S3 Transfer Acceleration
+3. Processed replication backlog
+4. Verified replication lag normalized
+5. Implemented file size throttling",capacity,Implement S3 replication lag monitoring,Platform Engineering
+res-061,inc-061,Fixed JWT validation bug and deployed security patch,"1. Identified JWT validation bypass
+2. Patched authentication middleware
+3. Deployed emergency fix
+4. Forced session invalidation
+5. Conducted security review",bug,Implement security testing in CI pipeline,Security Team
+res-062,inc-062,Fixed KMS key configuration for secrets decryption,"1. Identified key rotation issue
+2. Updated key policy
+3. Re-encrypted affected secrets
+4. Restarted affected pods
+5. Verified secrets access restored",config_change,Implement KMS key rotation testing,Security Team
+res-063,inc-063,Fixed GraphQL resolver N+1 query issue,"1. Identified N+1 query pattern
+2. Implemented DataLoader for batching
+3. Deployed optimized resolvers
+4. Verified query performance improved
+5. Added query complexity limits",bug,Implement GraphQL query analysis in CI,Backend Engineering
+res-066,inc-066,Recovered Redis cluster from split brain condition,"1. Identified split brain via cluster info
+2. Identified correct primary node
+3. Forced cluster failover
+4. Resynced replica nodes
+5. Verified cluster healthy",bug,Implement Redis cluster partition detection,Platform Engineering
+res-067,inc-067,Increased CloudFront origin shield capacity,"1. Identified origin shield throttling
+2. Enabled additional origin shield regions
+3. Distributed traffic across shields
+4. Verified origin requests normalized
+5. Added capacity monitoring",capacity,Implement CDN origin request monitoring,Platform Engineering
+res-068,inc-068,Optimized database migration strategy,"1. Identified missing indexes on migration
+2. Created indexes concurrently
+3. Optimized migration to use batches
+4. Completed migration successfully
+5. Documented migration best practices",human_error,Implement migration review process,Database Administration
+res-069,inc-069,Renewed service account tokens and fixed automation,"1. Identified expired tokens
+2. Renewed all service account tokens
+3. Fixed token rotation automation
+4. Verified all services authenticated
+5. Added token expiration monitoring",config_change,Implement service account token monitoring,Security Team
+res-070,inc-070,Optimized Elasticsearch memory settings,"1. Identified high memory pressure
+2. Reduced field data cache size
+3. Optimized circuit breaker settings
+4. Restarted nodes with new settings
+5. Verified memory usage stable",capacity,Implement Elasticsearch memory pressure monitoring,Search Team
+res-071,inc-071,Fixed health check endpoint response consistency,"1. Identified inconsistent health check responses
+2. Fixed race condition in health check handler
+3. Deployed fix to all instances
+4. Verified health checks stable
+5. Added health check response monitoring",bug,Implement health check endpoint testing,Network Operations
+res-072,inc-072,Fixed webhook retry logic with exponential backoff,"1. Identified missing backoff implementation
+2. Implemented exponential backoff
+3. Added jitter to prevent thundering herd
+4. Deployed fix
+5. Verified retry behavior correct",bug,Implement webhook retry testing,Integration Team
+res-073,inc-073,Fixed Nginx ingress ConfigMap reload handling,"1. Identified crash loop cause
+2. Fixed ConfigMap watcher logic
+3. Deployed patched ingress controller
+4. Verified ingress stable
+5. Added ConfigMap change rate limiting",bug,Implement ingress controller health monitoring,Platform Engineering
+res-074,inc-074,Updated schema registry and fixed pipeline,"1. Identified schema mismatch
+2. Registered new schema version
+3. Updated pipeline to handle evolution
+4. Reprocessed failed messages
+5. Verified pipeline healthy",config_change,Implement schema registry integration testing,Data Engineering
+res-076,inc-076,Deployed complete certificate chain,"1. Identified missing intermediate certificate
+2. Obtained complete certificate chain
+3. Deployed full chain to load balancers
+4. Verified chain validation
+5. Added certificate chain monitoring",config_change,Implement certificate chain validation checks,Security Team
+res-077,inc-077,Fixed API version header handling,"1. Identified version header parsing bug
+2. Fixed version negotiation logic
+3. Deployed fix to API gateway
+4. Verified old app versions working
+5. Added version compatibility testing",bug,Implement API version compatibility testing,Mobile Team
+res-078,inc-078,Fixed Stripe timeout error handling,"1. Identified missing timeout handling
+2. Implemented proper timeout retry
+3. Added idempotency keys
+4. Deployed fix
+5. Verified refunds processing",bug,Implement payment API error handling testing,Payments Team
+res-079,inc-079,Corrected S3 lifecycle policy for compliance,"1. Identified misconfigured lifecycle rule
+2. Corrected retention period to 7 years
+3. Restored accidentally deleted logs
+4. Verified policy compliance
+5. Added lifecycle policy monitoring",config_change,Implement log retention compliance monitoring,Compliance Team
+res-080,inc-080,Fixed Consul gossip convergence issue,"1. Identified gossip protocol delays
+2. Optimized Consul configuration
+3. Reduced gossip interval
+4. Verified service discovery latency improved
+5. Added convergence monitoring",capacity,Implement service discovery latency monitoring,Platform Engineering
+res-081,inc-081,Upgraded EBS volume to provisioned IOPS,"1. Identified burst credit depletion
+2. Converted to provisioned IOPS volume
+3. Set IOPS to 10000
+4. Verified I/O latency improved
+5. Added I/O credit monitoring",capacity,Implement EBS performance monitoring,Database Administration
+res-084,inc-084,Fixed floating point precision in billing,"1. Identified precision loss in calculations
+2. Switched to decimal type for currency
+3. Recalculated affected invoices
+4. Issued credits for overcharges
+5. Added billing accuracy testing",bug,Implement billing calculation testing,Finance Team
+res-085,inc-085,Fixed RabbitMQ consumer prefetch settings,"1. Identified prefetch causing ack timeout
+2. Reduced prefetch count to 10
+3. Verified message acknowledgment working
+4. Optimized consumer processing
+5. Added consumer health monitoring",config_change,Implement message queue consumer monitoring,Backend Engineering
+res-086,inc-086,Fixed session fixation vulnerability,"1. Identified session fixation bug
+2. Implemented session regeneration on login
+3. Deployed security fix
+4. Invalidated existing sessions
+5. Conducted security review",bug,Implement session security testing,Security Team
+res-087,inc-087,Optimized S3 request patterns for CDN origin,"1. Identified S3 request rate limiting
+2. Added request rate limiting on origin
+3. Implemented S3 request optimization
+4. Distributed requests across prefixes
+5. Verified origin errors resolved",capacity,Implement S3 request rate monitoring,Media Team
+res-088,inc-088,Renewed kubelet certificates and fixed rotation,"1. Identified certificate rotation failure
+2. Manually renewed kubelet certificates
+3. Fixed automatic rotation configuration
+4. Verified nodes ready
+5. Added certificate monitoring",config_change,Implement Kubernetes certificate monitoring,Platform Engineering
+res-089,inc-089,Fixed Safari JavaScript compatibility issue,"1. Identified missing transpilation for Safari
+2. Updated Babel configuration
+3. Rebuilt frontend bundle
+4. Deployed fix
+5. Verified Safari functionality",bug,Implement cross-browser testing in CI,Frontend Team
+res-090,inc-090,Fixed database connection leak in error handler,"1. Identified connection leak pattern
+2. Fixed connection cleanup in error path
+3. Deployed fix
+4. Monitored connection pool
+5. Verified leak resolved",bug,Implement connection leak detection,Backend Engineering
+res-091,inc-091,Restored SNS to SQS subscription permissions,"1. Identified removed subscription permission
+2. Updated SQS queue policy
+3. Re-subscribed SQS to SNS
+4. Verified message delivery
+5. Added permission monitoring",config_change,Implement message queue subscription monitoring,Backend Engineering
+res-092,inc-092,Optimized Lambda deployment package size,"1. Identified large deployment package
+2. Removed unnecessary dependencies
+3. Implemented Lambda layers
+4. Reduced package size by 80%
+5. Verified cold starts improved",capacity,Implement Lambda package size monitoring,Backend Engineering
+res-093,inc-093,Fixed VPN IKE phase 2 configuration,"1. Identified SA lifetime mismatch
+2. Coordinated with partner
+3. Updated VPN configuration
+4. Verified tunnel stability
+5. Added VPN health monitoring",config_change,Implement VPN configuration validation,Network Operations
+res-094,inc-094,Optimized feature flag cache invalidation,"1. Identified excessive remote calls
+2. Implemented local cache with TTL
+3. Added cache warmup on startup
+4. Deployed optimization
+5. Verified latency improved",capacity,Implement feature flag latency monitoring,Platform Team
+res-095,inc-095,Fixed Lake Formation permissions for Athena,"1. Identified permission propagation failure
+2. Granted Athena access in Lake Formation
+3. Verified query access restored
+4. Documented permission requirements
+5. Added access monitoring",config_change,Implement data lake permission monitoring,Analytics Team
+res-096,inc-096,Fixed WebSocket idle timeout configuration,"1. Identified timeout mismatch
+2. Increased ALB idle timeout to 120s
+3. Reduced app heartbeat to 60s
+4. Deployed configuration changes
+5. Verified connections stable",config_change,Implement WebSocket connection monitoring,Mobile Team
+res-097,inc-097,Fixed race condition in inventory updates,"1. Identified concurrent update race
+2. Implemented optimistic locking
+3. Added transaction isolation
+4. Deployed fix
+5. Verified inventory accuracy",bug,Implement inventory reconciliation testing,Logistics Team
+res-098,inc-098,Rolled back deployment and fixed null pointer exception,"1. Identified null check missing
+2. Rolled back to stable version
+3. Fixed null handling
+4. Re-deployed with fix
+5. Verified error rate normalized",bug,Implement null safety checks in code review,Backend Engineering
+res-099,inc-099,Payment provider resolved infrastructure issues,External provider issue - no customer action required. Provider resolved within their SLA.,external,Implement multi-provider failover capability,Payments Team
+res-100,inc-100,Applied security patches for CVE remediation,"1. Identified vulnerable dependency
+2. Updated to patched version
+3. Tested for compatibility
+4. Deployed patched version
+5. Verified vulnerability remediated",bug,Implement automated vulnerability scanning,Security Team

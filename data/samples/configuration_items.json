@@ -1,0 +1,347 @@
+{
+  "configuration_items": [
+    {
+      "id": "ci-srv-001",
+      "name": "prod-web-server-01",
+      "ci_type": "server",
+      "status": "active",
+      "criticality": "high",
+      "description": "Primary web server for e-commerce platform, handles 60% of production traffic",
+      "owner": "John Smith",
+      "team": "Platform Engineering",
+      "environment": "production",
+      "location": "us-east-1a",
+      "metadata": {
+        "os": "Ubuntu 22.04 LTS",
+        "cpu_cores": 16,
+        "memory_gb": 64,
+        "ip_address": "10.0.1.10"
+      }
+    },
+    {
+      "id": "ci-srv-002",
+      "name": "prod-web-server-02",
+      "ci_type": "server",
+      "status": "active",
+      "criticality": "high",
+      "description": "Secondary web server for e-commerce platform, handles 40% of production traffic",
+      "owner": "John Smith",
+      "team": "Platform Engineering",
+      "environment": "production",
+      "location": "us-east-1b",
+      "metadata": {
+        "os": "Ubuntu 22.04 LTS",
+        "cpu_cores": 16,
+        "memory_gb": 64,
+        "ip_address": "10.0.1.11"
+      }
+    },
+    {
+      "id": "ci-db-001",
+      "name": "prod-postgres-primary",
+      "ci_type": "database",
+      "status": "active",
+      "criticality": "critical",
+      "description": "Primary PostgreSQL database cluster for all transactional data",
+      "owner": "Sarah Chen",
+      "team": "Database Administration",
+      "environment": "production",
+      "location": "us-east-1a",
+      "metadata": {
+        "engine": "PostgreSQL 15.4",
+        "storage_tb": 2,
+        "instance_type": "db.r6g.2xlarge",
+        "multi_az": true
+      }
+    },
+    {
+      "id": "ci-db-002",
+      "name": "prod-postgres-replica",
+      "ci_type": "database",
+      "status": "active",
+      "criticality": "high",
+      "description": "Read replica for PostgreSQL database, handles reporting queries",
+      "owner": "Sarah Chen",
+      "team": "Database Administration",
+      "environment": "production",
+      "location": "us-east-1b",
+      "metadata": {
+        "engine": "PostgreSQL 15.4",
+        "storage_tb": 2,
+        "instance_type": "db.r6g.xlarge",
+        "is_replica": true
+      }
+    },
+    {
+      "id": "ci-db-003",
+      "name": "prod-redis-cluster",
+      "ci_type": "database",
+      "status": "active",
+      "criticality": "high",
+      "description": "Redis cluster for session management and caching",
+      "owner": "Sarah Chen",
+      "team": "Database Administration",
+      "environment": "production",
+      "location": "us-east-1",
+      "metadata": {
+        "engine": "Redis 7.0",
+        "cluster_mode": true,
+        "nodes": 6
+      }
+    },
+    {
+      "id": "ci-lb-001",
+      "name": "prod-alb-main",
+      "ci_type": "load_balancer",
+      "status": "active",
+      "criticality": "critical",
+      "description": "Application Load Balancer for production web traffic",
+      "owner": "Mike Johnson",
+      "team": "Network Operations",
+      "environment": "production",
+      "location": "us-east-1",
+      "metadata": {
+        "type": "application",
+        "scheme": "internet-facing",
+        "ssl_policy": "ELBSecurityPolicy-TLS13-1-2-2021-06"
+      }
+    },
+    {
+      "id": "ci-app-001",
+      "name": "ecommerce-api",
+      "ci_type": "application",
+      "status": "active",
+      "criticality": "critical",
+      "description": "Core e-commerce REST API handling orders, inventory, and payments",
+      "owner": "Lisa Wang",
+      "team": "Backend Engineering",
+      "environment": "production",
+      "location": "us-east-1",
+      "metadata": {
+        "language": "Python",
+        "framework": "FastAPI",
+        "version": "2.4.1",
+        "replicas": 4
+      }
+    },
+    {
+      "id": "ci-app-002",
+      "name": "payment-service",
+      "ci_type": "application",
+      "status": "active",
+      "criticality": "critical",
+      "description": "Payment processing service integrated with Stripe and PayPal",
+      "owner": "Lisa Wang",
+      "team": "Payments Team",
+      "environment": "production",
+      "location": "us-east-1",
+      "metadata": {
+        "language": "Java",
+        "framework": "Spring Boot",
+        "version": "3.2.0",
+        "pci_compliant": true
+      }
+    },
+    {
+      "id": "ci-app-003",
+      "name": "inventory-service",
+      "ci_type": "application",
+      "status": "active",
+      "criticality": "high",
+      "description": "Inventory management service handling stock levels and warehouse sync",
+      "owner": "Tom Brown",
+      "team": "Backend Engineering",
+      "environment": "production",
+      "location": "us-east-1",
+      "metadata": {
+        "language": "Go",
+        "version": "1.21",
+        "replicas": 3
+      }
+    },
+    {
+      "id": "ci-app-004",
+      "name": "notification-service",
+      "ci_type": "application",
+      "status": "active",
+      "criticality": "medium",
+      "description": "Email and SMS notification service for order updates",
+      "owner": "Tom Brown",
+      "team": "Backend Engineering",
+      "environment": "production",
+      "location": "us-east-1",
+      "metadata": {
+        "language": "Python",
+        "framework": "Celery",
+        "version": "5.3.0"
+      }
+    },
+    {
+      "id": "ci-app-005",
+      "name": "search-service",
+      "ci_type": "application",
+      "status": "active",
+      "criticality": "high",
+      "description": "Product search service powered by Elasticsearch",
+      "owner": "Emma Davis",
+      "team": "Search Team",
+      "environment": "production",
+      "location": "us-east-1",
+      "metadata": {
+        "language": "Python",
+        "framework": "FastAPI",
+        "version": "1.8.0"
+      }
+    },
+    {
+      "id": "ci-svc-001",
+      "name": "customer-portal",
+      "ci_type": "service",
+      "status": "active",
+      "criticality": "critical",
+      "description": "Customer-facing e-commerce web portal",
+      "owner": "Product Team",
+      "team": "Product",
+      "environment": "production",
+      "location": "us-east-1",
+      "metadata": {
+        "tier": "1",
+        "sla_target": "99.9%",
+        "monthly_active_users": 500000
+      }
+    },
+    {
+      "id": "ci-svc-002",
+      "name": "admin-dashboard",
+      "ci_type": "service",
+      "status": "active",
+      "criticality": "high",
+      "description": "Internal admin dashboard for operations and customer support",
+      "owner": "Operations Team",
+      "team": "Operations",
+      "environment": "production",
+      "location": "us-east-1",
+      "metadata": {
+        "tier": "2",
+        "sla_target": "99.5%",
+        "users": 150
+      }
+    },
+    {
+      "id": "ci-svc-003",
+      "name": "mobile-api",
+      "ci_type": "service",
+      "status": "active",
+      "criticality": "high",
+      "description": "API gateway for iOS and Android mobile applications",
+      "owner": "Mobile Team",
+      "team": "Mobile Engineering",
+      "environment": "production",
+      "location": "us-east-1",
+      "metadata": {
+        "tier": "1",
+        "sla_target": "99.9%",
+        "daily_requests": 10000000
+      }
+    },
+    {
+      "id": "ci-k8s-001",
+      "name": "prod-eks-cluster",
+      "ci_type": "kubernetes_cluster",
+      "status": "active",
+      "criticality": "critical",
+      "description": "Production EKS cluster running all microservices",
+      "owner": "Platform Engineering",
+      "team": "Platform Engineering",
+      "environment": "production",
+      "location": "us-east-1",
+      "metadata": {
+        "version": "1.28",
+        "node_count": 12,
+        "instance_types": ["m6i.2xlarge"]
+      }
+    },
+    {
+      "id": "ci-mq-001",
+      "name": "prod-rabbitmq",
+      "ci_type": "application",
+      "status": "active",
+      "criticality": "high",
+      "description": "RabbitMQ message broker for async communication",
+      "owner": "Platform Engineering",
+      "team": "Platform Engineering",
+      "environment": "production",
+      "location": "us-east-1",
+      "metadata": {
+        "version": "3.12",
+        "cluster_nodes": 3,
+        "queue_count": 45
+      }
+    },
+    {
+      "id": "ci-es-001",
+      "name": "prod-elasticsearch",
+      "ci_type": "database",
+      "status": "active",
+      "criticality": "high",
+      "description": "Elasticsearch cluster for product search and logging",
+      "owner": "Search Team",
+      "team": "Search Team",
+      "environment": "production",
+      "location": "us-east-1",
+      "metadata": {
+        "version": "8.11",
+        "data_nodes": 6,
+        "storage_tb": 5
+      }
+    },
+    {
+      "id": "ci-cdn-001",
+      "name": "cloudfront-distribution",
+      "ci_type": "cloud_resource",
+      "status": "active",
+      "criticality": "high",
+      "description": "CloudFront CDN for static assets and media",
+      "owner": "Platform Engineering",
+      "team": "Platform Engineering",
+      "environment": "production",
+      "location": "global",
+      "metadata": {
+        "origin": "s3-static-assets",
+        "price_class": "PriceClass_All"
+      }
+    },
+    {
+      "id": "ci-net-001",
+      "name": "prod-vpc",
+      "ci_type": "network_device",
+      "status": "active",
+      "criticality": "critical",
+      "description": "Production VPC with public and private subnets",
+      "owner": "Network Operations",
+      "team": "Network Operations",
+      "environment": "production",
+      "location": "us-east-1",
+      "metadata": {
+        "cidr": "10.0.0.0/16",
+        "availability_zones": 3
+      }
+    },
+    {
+      "id": "ci-mon-001",
+      "name": "datadog-agent",
+      "ci_type": "application",
+      "status": "active",
+      "criticality": "medium",
+      "description": "Datadog monitoring agent deployed across infrastructure",
+      "owner": "SRE Team",
+      "team": "SRE",
+      "environment": "production",
+      "location": "us-east-1",
+      "metadata": {
+        "version": "7.50.0",
+        "integrations": ["postgres", "redis", "nginx", "kubernetes"]
+      }
+    }
+  ]
+}

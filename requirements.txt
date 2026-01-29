@@ -1,0 +1,60 @@
+# InfraGraphAnalytics - Python Dependencies
+# ==========================================
+
+# Core Framework
+python-dotenv>=1.0.0
+pydantic>=2.5.0
+pydantic-settings>=2.1.0
+
+# Database - PostgreSQL
+psycopg2-binary>=2.9.9
+sqlalchemy>=2.0.23
+asyncpg>=0.29.0
+alembic>=1.13.0
+
+# Vector Store - pgvector
+pgvector>=0.2.4
+
+# Graph Database - Neo4j
+neo4j>=5.14.0
+
+# RAG & LLM
+langchain>=0.1.0
+langchain-community>=0.0.10
+langchain-openai>=0.0.2
+openai>=1.6.0
+tiktoken>=0.5.2
+sentence-transformers>=2.2.2
+
+# Data Processing
+pandas>=2.1.4
+numpy>=1.26.2
+pyarrow>=14.0.1
+
+# API (Optional)
+fastapi>=0.108.0
+uvicorn>=0.25.0
+httpx>=0.26.0
+
+# UI - Streamlit
+streamlit>=1.29.0
+streamlit-agraph>=0.0.45
+plotly>=5.18.0
+altair>=5.2.0
+
+# Utilities
+tenacity>=8.2.3
+structlog>=23.2.0
+python-json-logger>=2.0.7
+
+# Testing
+pytest>=7.4.3
+pytest-asyncio>=0.23.2
+pytest-cov>=4.1.0
+faker>=21.0.0
+
+# Development
+black>=23.12.0
+ruff>=0.1.8
+mypy>=1.7.1
+pre-commit>=3.6.0

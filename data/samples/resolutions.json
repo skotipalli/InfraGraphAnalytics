@@ -1,0 +1,76 @@
+{
+  "resolutions": [
+    {
+      "id": "res-001",
+      "incident_id": "inc-001",
+      "resolution_summary": "Killed long-running analytics queries and implemented connection pool limits per application",
+      "resolution_steps": "1. Identified blocking queries using pg_stat_activity\n2. Terminated sessions running > 5 minutes\n3. Implemented pgbouncer connection limits: 20 for API, 5 for reporting\n4. Added query timeout of 30s for admin dashboard\n5. Verified connection pool recovery\n6. Monitored for 30 minutes to confirm stability",
+      "root_cause_category": "capacity",
+      "preventive_actions": "1. Implement query timeout for all non-critical applications\n2. Set up alerting for connection pool > 80% utilization\n3. Move analytics queries to read replica\n4. Document connection pool sizing guidelines",
+      "resolved_by": "Sarah Chen"
+    },
+    {
+      "id": "res-002",
+      "incident_id": "inc-002",
+      "resolution_summary": "Replaced failed Redis node and optimized session serialization to reduce memory usage",
+      "resolution_steps": "1. Confirmed cluster in degraded state with 1 node unresponsive\n2. Forced failover to promote replica\n3. Replaced failed node with new instance\n4. Identified large session objects (avg 50KB)\n5. Deployed session serialization fix to reduce size by 80%\n6. Monitored cluster health for 1 hour",
+      "root_cause_category": "capacity",
+      "preventive_actions": "1. Set memory limits and eviction policies on Redis\n2. Add alerting for memory > 80%\n3. Implement session size limits in application\n4. Regular review of session data stored",
+      "resolved_by": "Mike Johnson"
+    },
+    {
+      "id": "res-003",
+      "incident_id": "inc-003",
+      "resolution_summary": "Deployed hotfix for memory leak in payment service and increased pod memory limits",
+      "resolution_steps": "1. Identified memory leak pattern using heap dumps\n2. Found leak in HTTP client connection pool\n3. Developed and tested fix in staging\n4. Performed rolling deployment to production\n5. Increased memory limit from 2Gi to 4Gi as safety buffer\n6. Monitored memory patterns for 2 hours",
+      "root_cause_category": "bug",
+      "preventive_actions": "1. Add memory usage metrics to payment service dashboard\n2. Set up automated alerting for memory growth pattern\n3. Include memory profiling in load tests\n4. Document HTTP client best practices",
+      "resolved_by": "Lisa Wang"
+    },
+    {
+      "id": "res-004",
+      "incident_id": "inc-004",
+      "resolution_summary": "Reverted Elasticsearch refresh interval to default 1 second",
+      "resolution_steps": "1. Checked Elasticsearch cluster settings\n2. Found refresh_interval set to 30s (changed during maintenance)\n3. Updated index settings to restore 1s refresh\n4. Triggered manual refresh to clear backlog\n5. Verified new products appearing in search\n6. Documented setting in runbook",
+      "root_cause_category": "config_change",
+      "preventive_actions": "1. Add configuration drift detection for Elasticsearch\n2. Include refresh_interval in health check\n3. Create checklist for post-maintenance verification\n4. Add refresh_interval to monitoring dashboard",
+      "resolved_by": "Emma Davis"
+    },
+    {
+      "id": "res-005",
+      "incident_id": "inc-005",
+      "resolution_summary": "Reverted security group change and added health check IPs to allow list",
+      "resolution_steps": "1. Identified traffic blocked by new security group rules\n2. Reverted to previous security group configuration\n3. Verified traffic restoration\n4. Identified missing IP ranges for health checks\n5. Created corrected security group with all required IPs\n6. Applied corrected rules during next maintenance window",
+      "root_cause_category": "config_change",
+      "preventive_actions": "1. Document all required IP ranges for ALB functionality\n2. Test security group changes in staging first\n3. Add pre-deployment validation for security changes\n4. Implement gradual rollout for security changes",
+      "resolved_by": "John Smith"
+    },
+    {
+      "id": "res-006",
+      "incident_id": "inc-006",
+      "resolution_summary": "Increased RabbitMQ queue limits and deployed dead letter queue for overflow handling",
+      "resolution_steps": "1. Identified queue overflow causing message drops\n2. Increased queue message limit from 10K to 100K\n3. Implemented dead letter queue for overflow\n4. Deployed consumer scaling to handle backlog\n5. Processed backlogged messages\n6. Reconciled inventory from warehouse systems",
+      "root_cause_category": "capacity",
+      "preventive_actions": "1. Set up queue depth alerting at 50% capacity\n2. Implement auto-scaling for inventory consumers\n3. Add dead letter monitoring dashboard\n4. Document queue capacity planning guidelines",
+      "resolved_by": "Tom Brown"
+    },
+    {
+      "id": "res-007",
+      "incident_id": "inc-007",
+      "resolution_summary": "Implemented email provider rate limiting and request queuing",
+      "resolution_steps": "1. Identified rate limiting from email provider logs\n2. Implemented exponential backoff for retries\n3. Added request queue to smooth traffic bursts\n4. Deployed configuration update to notification service\n5. Cleared backlogged notifications over 2 hours\n6. Verified delivery rates returned to normal",
+      "root_cause_category": "external",
+      "preventive_actions": "1. Implement rate limiting before hitting provider limits\n2. Add queue depth monitoring for notification backlog\n3. Document email provider limits in runbook\n4. Consider secondary email provider for failover",
+      "resolved_by": "Tom Brown"
+    },
+    {
+      "id": "res-010",
+      "incident_id": "inc-010",
+      "resolution_summary": "Updated CloudFront invalidation pattern to match new URL structure",
+      "resolution_steps": "1. Compared old vs new URL patterns\n2. Identified mismatch in invalidation wildcard\n3. Updated invalidation script with correct pattern\n4. Ran full invalidation for affected paths\n5. Verified new images loading correctly\n6. Updated documentation with new patterns",
+      "root_cause_category": "config_change",
+      "preventive_actions": "1. Include URL pattern verification in deployment checklist\n2. Add automated testing for CDN invalidation\n3. Document URL patterns in CDN runbook\n4. Create alert for invalidation failures",
+      "resolved_by": "Mike Johnson"
+    }
+  ]
+}

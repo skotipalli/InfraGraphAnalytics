@@ -1,0 +1,160 @@
+{
+  "relationships": [
+    {
+      "source_ci_id": "ci-svc-001",
+      "target_ci_id": "ci-lb-001",
+      "relationship_type": "depends_on",
+      "metadata": {"description": "Customer portal traffic routed through ALB"}
+    },
+    {
+      "source_ci_id": "ci-svc-001",
+      "target_ci_id": "ci-app-001",
+      "relationship_type": "depends_on",
+      "metadata": {"description": "Portal calls e-commerce API"}
+    },
+    {
+      "source_ci_id": "ci-svc-002",
+      "target_ci_id": "ci-app-001",
+      "relationship_type": "depends_on",
+      "metadata": {"description": "Admin dashboard uses e-commerce API"}
+    },
+    {
+      "source_ci_id": "ci-svc-003",
+      "target_ci_id": "ci-app-001",
+      "relationship_type": "depends_on",
+      "metadata": {"description": "Mobile API proxies to e-commerce API"}
+    },
+    {
+      "source_ci_id": "ci-lb-001",
+      "target_ci_id": "ci-srv-001",
+      "relationship_type": "load_balances",
+      "metadata": {"weight": 60}
+    },
+    {
+      "source_ci_id": "ci-lb-001",
+      "target_ci_id": "ci-srv-002",
+      "relationship_type": "load_balances",
+      "metadata": {"weight": 40}
+    },
+    {
+      "source_ci_id": "ci-srv-001",
+      "target_ci_id": "ci-k8s-001",
+      "relationship_type": "member_of",
+      "metadata": {"node_group": "web"}
+    },
+    {
+      "source_ci_id": "ci-srv-002",
+      "target_ci_id": "ci-k8s-001",
+      "relationship_type": "member_of",
+      "metadata": {"node_group": "web"}
+    },
+    {
+      "source_ci_id": "ci-app-001",
+      "target_ci_id": "ci-db-001",
+      "relationship_type": "stores_data_in",
+      "metadata": {"connection_pool_size": 20}
+    },
+    {
+      "source_ci_id": "ci-app-001",
+      "target_ci_id": "ci-db-003",
+      "relationship_type": "depends_on",
+      "metadata": {"usage": "session_cache"}
+    },
+    {
+      "source_ci_id": "ci-app-001",
+      "target_ci_id": "ci-mq-001",
+      "relationship_type": "depends_on",
+      "metadata": {"queues": ["orders", "notifications"]}
+    },
+    {
+      "source_ci_id": "ci-app-002",
+      "target_ci_id": "ci-db-001",
+      "relationship_type": "stores_data_in",
+      "metadata": {"connection_pool_size": 10}
+    },
+    {
+      "source_ci_id": "ci-app-002",
+      "target_ci_id": "ci-db-003",
+      "relationship_type": "depends_on",
+      "metadata": {"usage": "payment_tokens"}
+    },
+    {
+      "source_ci_id": "ci-app-001",
+      "target_ci_id": "ci-app-002",
+      "relationship_type": "depends_on",
+      "metadata": {"api_calls": ["process_payment", "refund"]}
+    },
+    {
+      "source_ci_id": "ci-app-001",
+      "target_ci_id": "ci-app-003",
+      "relationship_type": "depends_on",
+      "metadata": {"api_calls": ["check_stock", "reserve_inventory"]}
+    },
+    {
+      "source_ci_id": "ci-app-003",
+      "target_ci_id": "ci-db-001",
+      "relationship_type": "stores_data_in",
+      "metadata": {"tables": ["inventory", "warehouses"]}
+    },
+    {
+      "source_ci_id": "ci-app-001",
+      "target_ci_id": "ci-app-004",
+      "relationship_type": "depends_on",
+      "metadata": {"async": true, "via": "rabbitmq"}
+    },
+    {
+      "source_ci_id": "ci-app-004",
+      "target_ci_id": "ci-mq-001",
+      "relationship_type": "depends_on",
+      "metadata": {"consumes": ["notification_queue"]}
+    },
+    {
+      "source_ci_id": "ci-app-001",
+      "target_ci_id": "ci-app-005",
+      "relationship_type": "depends_on",
+      "metadata": {"api_calls": ["search_products"]}
+    },
+    {
+      "source_ci_id": "ci-app-005",
+      "target_ci_id": "ci-es-001",
+      "relationship_type": "stores_data_in",
+      "metadata": {"indices": ["products", "categories"]}
+    },
+    {
+      "source_ci_id": "ci-db-002",
+      "target_ci_id": "ci-db-001",
+      "relationship_type": "depends_on",
+      "metadata": {"replication": "async", "lag_seconds": 1}
+    },
+    {
+      "source_ci_id": "ci-k8s-001",
+      "target_ci_id": "ci-net-001",
+      "relationship_type": "member_of",
+      "metadata": {"subnets": ["private-1a", "private-1b", "private-1c"]}
+    },
+    {
+      "source_ci_id": "ci-db-001",
+      "target_ci_id": "ci-net-001",
+      "relationship_type": "member_of",
+      "metadata": {"subnet": "data-1a"}
+    },
+    {
+      "source_ci_id": "ci-svc-001",
+      "target_ci_id": "ci-cdn-001",
+      "relationship_type": "depends_on",
+      "metadata": {"assets": ["images", "css", "js"]}
+    },
+    {
+      "source_ci_id": "ci-mon-001",
+      "target_ci_id": "ci-db-001",
+      "relationship_type": "connects_to",
+      "metadata": {"metrics": ["connections", "query_time", "replication_lag"]}
+    },
+    {
+      "source_ci_id": "ci-mon-001",
+      "target_ci_id": "ci-k8s-001",
+      "relationship_type": "connects_to",
+      "metadata": {"metrics": ["pod_count", "cpu", "memory"]}
+    }
+  ]
+}

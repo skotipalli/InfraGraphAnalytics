@@ -1,0 +1,205 @@
+{
+  "metrics": [
+    {
+      "ci_id": "ci-db-001",
+      "metric_name": "cpu_utilization",
+      "samples": [
+        {"timestamp": "2024-01-29T00:00:00Z", "value": 45.2, "unit": "percent"},
+        {"timestamp": "2024-01-29T01:00:00Z", "value": 42.8, "unit": "percent"},
+        {"timestamp": "2024-01-29T02:00:00Z", "value": 38.5, "unit": "percent"},
+        {"timestamp": "2024-01-29T03:00:00Z", "value": 35.1, "unit": "percent"},
+        {"timestamp": "2024-01-29T04:00:00Z", "value": 48.9, "unit": "percent"},
+        {"timestamp": "2024-01-29T05:00:00Z", "value": 62.3, "unit": "percent"},
+        {"timestamp": "2024-01-29T06:00:00Z", "value": 71.5, "unit": "percent"},
+        {"timestamp": "2024-01-29T07:00:00Z", "value": 78.2, "unit": "percent"},
+        {"timestamp": "2024-01-29T08:00:00Z", "value": 82.1, "unit": "percent"},
+        {"timestamp": "2024-01-29T09:00:00Z", "value": 85.4, "unit": "percent"}
+      ]
+    },
+    {
+      "ci_id": "ci-db-001",
+      "metric_name": "connection_count",
+      "samples": [
+        {"timestamp": "2024-01-29T00:00:00Z", "value": 45, "unit": "connections"},
+        {"timestamp": "2024-01-29T01:00:00Z", "value": 42, "unit": "connections"},
+        {"timestamp": "2024-01-29T02:00:00Z", "value": 38, "unit": "connections"},
+        {"timestamp": "2024-01-29T03:00:00Z", "value": 35, "unit": "connections"},
+        {"timestamp": "2024-01-29T04:00:00Z", "value": 52, "unit": "connections"},
+        {"timestamp": "2024-01-29T05:00:00Z", "value": 78, "unit": "connections"},
+        {"timestamp": "2024-01-29T06:00:00Z", "value": 95, "unit": "connections"},
+        {"timestamp": "2024-01-29T07:00:00Z", "value": 112, "unit": "connections"},
+        {"timestamp": "2024-01-29T08:00:00Z", "value": 145, "unit": "connections"},
+        {"timestamp": "2024-01-29T09:00:00Z", "value": 168, "unit": "connections"}
+      ]
+    },
+    {
+      "ci_id": "ci-db-001",
+      "metric_name": "storage_used_gb",
+      "samples": [
+        {"timestamp": "2024-01-29T00:00:00Z", "value": 1456.8, "unit": "GB"},
+        {"timestamp": "2024-01-29T06:00:00Z", "value": 1458.2, "unit": "GB"},
+        {"timestamp": "2024-01-29T12:00:00Z", "value": 1461.5, "unit": "GB"}
+      ]
+    },
+    {
+      "ci_id": "ci-db-002",
+      "metric_name": "replication_lag_seconds",
+      "samples": [
+        {"timestamp": "2024-01-29T00:00:00Z", "value": 0.5, "unit": "seconds"},
+        {"timestamp": "2024-01-29T01:00:00Z", "value": 0.8, "unit": "seconds"},
+        {"timestamp": "2024-01-29T02:00:00Z", "value": 0.3, "unit": "seconds"},
+        {"timestamp": "2024-01-29T03:00:00Z", "value": 0.4, "unit": "seconds"},
+        {"timestamp": "2024-01-29T04:00:00Z", "value": 1.2, "unit": "seconds"},
+        {"timestamp": "2024-01-29T05:00:00Z", "value": 2.8, "unit": "seconds"},
+        {"timestamp": "2024-01-29T06:00:00Z", "value": 5.5, "unit": "seconds"},
+        {"timestamp": "2024-01-29T07:00:00Z", "value": 12.3, "unit": "seconds"},
+        {"timestamp": "2024-01-29T08:00:00Z", "value": 25.8, "unit": "seconds"},
+        {"timestamp": "2024-01-29T09:00:00Z", "value": 35.2, "unit": "seconds"}
+      ]
+    },
+    {
+      "ci_id": "ci-db-003",
+      "metric_name": "memory_utilization",
+      "samples": [
+        {"timestamp": "2024-01-29T00:00:00Z", "value": 62.5, "unit": "percent"},
+        {"timestamp": "2024-01-29T01:00:00Z", "value": 63.1, "unit": "percent"},
+        {"timestamp": "2024-01-29T02:00:00Z", "value": 61.8, "unit": "percent"},
+        {"timestamp": "2024-01-29T03:00:00Z", "value": 60.2, "unit": "percent"},
+        {"timestamp": "2024-01-29T04:00:00Z", "value": 64.5, "unit": "percent"},
+        {"timestamp": "2024-01-29T05:00:00Z", "value": 68.9, "unit": "percent"},
+        {"timestamp": "2024-01-29T06:00:00Z", "value": 72.3, "unit": "percent"},
+        {"timestamp": "2024-01-29T07:00:00Z", "value": 75.8, "unit": "percent"},
+        {"timestamp": "2024-01-29T08:00:00Z", "value": 78.2, "unit": "percent"},
+        {"timestamp": "2024-01-29T09:00:00Z", "value": 79.5, "unit": "percent"}
+      ]
+    },
+    {
+      "ci_id": "ci-db-003",
+      "metric_name": "cache_hit_ratio",
+      "samples": [
+        {"timestamp": "2024-01-29T00:00:00Z", "value": 98.5, "unit": "percent"},
+        {"timestamp": "2024-01-29T01:00:00Z", "value": 98.2, "unit": "percent"},
+        {"timestamp": "2024-01-29T02:00:00Z", "value": 98.8, "unit": "percent"},
+        {"timestamp": "2024-01-29T03:00:00Z", "value": 99.1, "unit": "percent"},
+        {"timestamp": "2024-01-29T04:00:00Z", "value": 97.5, "unit": "percent"},
+        {"timestamp": "2024-01-29T05:00:00Z", "value": 96.2, "unit": "percent"},
+        {"timestamp": "2024-01-29T06:00:00Z", "value": 95.8, "unit": "percent"},
+        {"timestamp": "2024-01-29T07:00:00Z", "value": 94.5, "unit": "percent"},
+        {"timestamp": "2024-01-29T08:00:00Z", "value": 93.2, "unit": "percent"},
+        {"timestamp": "2024-01-29T09:00:00Z", "value": 92.8, "unit": "percent"}
+      ]
+    },
+    {
+      "ci_id": "ci-srv-001",
+      "metric_name": "cpu_utilization",
+      "samples": [
+        {"timestamp": "2024-01-29T00:00:00Z", "value": 35.2, "unit": "percent"},
+        {"timestamp": "2024-01-29T01:00:00Z", "value": 32.8, "unit": "percent"},
+        {"timestamp": "2024-01-29T02:00:00Z", "value": 28.5, "unit": "percent"},
+        {"timestamp": "2024-01-29T03:00:00Z", "value": 25.1, "unit": "percent"},
+        {"timestamp": "2024-01-29T04:00:00Z", "value": 38.9, "unit": "percent"},
+        {"timestamp": "2024-01-29T05:00:00Z", "value": 52.3, "unit": "percent"},
+        {"timestamp": "2024-01-29T06:00:00Z", "value": 61.5, "unit": "percent"},
+        {"timestamp": "2024-01-29T07:00:00Z", "value": 68.2, "unit": "percent"},
+        {"timestamp": "2024-01-29T08:00:00Z", "value": 72.1, "unit": "percent"},
+        {"timestamp": "2024-01-29T09:00:00Z", "value": 75.4, "unit": "percent"}
+      ]
+    },
+    {
+      "ci_id": "ci-srv-001",
+      "metric_name": "memory_utilization",
+      "samples": [
+        {"timestamp": "2024-01-29T00:00:00Z", "value": 55.2, "unit": "percent"},
+        {"timestamp": "2024-01-29T01:00:00Z", "value": 54.8, "unit": "percent"},
+        {"timestamp": "2024-01-29T02:00:00Z", "value": 53.5, "unit": "percent"},
+        {"timestamp": "2024-01-29T03:00:00Z", "value": 52.1, "unit": "percent"},
+        {"timestamp": "2024-01-29T04:00:00Z", "value": 58.9, "unit": "percent"},
+        {"timestamp": "2024-01-29T05:00:00Z", "value": 62.3, "unit": "percent"},
+        {"timestamp": "2024-01-29T06:00:00Z", "value": 65.5, "unit": "percent"},
+        {"timestamp": "2024-01-29T07:00:00Z", "value": 68.2, "unit": "percent"},
+        {"timestamp": "2024-01-29T08:00:00Z", "value": 70.1, "unit": "percent"},
+        {"timestamp": "2024-01-29T09:00:00Z", "value": 71.4, "unit": "percent"}
+      ]
+    },
+    {
+      "ci_id": "ci-k8s-001",
+      "metric_name": "pod_count",
+      "samples": [
+        {"timestamp": "2024-01-29T00:00:00Z", "value": 45, "unit": "pods"},
+        {"timestamp": "2024-01-29T01:00:00Z", "value": 44, "unit": "pods"},
+        {"timestamp": "2024-01-29T02:00:00Z", "value": 42, "unit": "pods"},
+        {"timestamp": "2024-01-29T03:00:00Z", "value": 40, "unit": "pods"},
+        {"timestamp": "2024-01-29T04:00:00Z", "value": 48, "unit": "pods"},
+        {"timestamp": "2024-01-29T05:00:00Z", "value": 55, "unit": "pods"},
+        {"timestamp": "2024-01-29T06:00:00Z", "value": 62, "unit": "pods"},
+        {"timestamp": "2024-01-29T07:00:00Z", "value": 68, "unit": "pods"},
+        {"timestamp": "2024-01-29T08:00:00Z", "value": 72, "unit": "pods"},
+        {"timestamp": "2024-01-29T09:00:00Z", "value": 75, "unit": "pods"}
+      ]
+    },
+    {
+      "ci_id": "ci-mq-001",
+      "metric_name": "queue_depth",
+      "samples": [
+        {"timestamp": "2024-01-29T00:00:00Z", "value": 1250, "unit": "messages"},
+        {"timestamp": "2024-01-29T01:00:00Z", "value": 980, "unit": "messages"},
+        {"timestamp": "2024-01-29T02:00:00Z", "value": 650, "unit": "messages"},
+        {"timestamp": "2024-01-29T03:00:00Z", "value": 420, "unit": "messages"},
+        {"timestamp": "2024-01-29T04:00:00Z", "value": 1850, "unit": "messages"},
+        {"timestamp": "2024-01-29T05:00:00Z", "value": 3200, "unit": "messages"},
+        {"timestamp": "2024-01-29T06:00:00Z", "value": 4580, "unit": "messages"},
+        {"timestamp": "2024-01-29T07:00:00Z", "value": 5890, "unit": "messages"},
+        {"timestamp": "2024-01-29T08:00:00Z", "value": 7250, "unit": "messages"},
+        {"timestamp": "2024-01-29T09:00:00Z", "value": 8420, "unit": "messages"}
+      ]
+    },
+    {
+      "ci_id": "ci-es-001",
+      "metric_name": "search_latency_ms",
+      "samples": [
+        {"timestamp": "2024-01-29T00:00:00Z", "value": 45, "unit": "ms"},
+        {"timestamp": "2024-01-29T01:00:00Z", "value": 42, "unit": "ms"},
+        {"timestamp": "2024-01-29T02:00:00Z", "value": 38, "unit": "ms"},
+        {"timestamp": "2024-01-29T03:00:00Z", "value": 35, "unit": "ms"},
+        {"timestamp": "2024-01-29T04:00:00Z", "value": 52, "unit": "ms"},
+        {"timestamp": "2024-01-29T05:00:00Z", "value": 68, "unit": "ms"},
+        {"timestamp": "2024-01-29T06:00:00Z", "value": 85, "unit": "ms"},
+        {"timestamp": "2024-01-29T07:00:00Z", "value": 112, "unit": "ms"},
+        {"timestamp": "2024-01-29T08:00:00Z", "value": 145, "unit": "ms"},
+        {"timestamp": "2024-01-29T09:00:00Z", "value": 168, "unit": "ms"}
+      ]
+    },
+    {
+      "ci_id": "ci-lb-001",
+      "metric_name": "request_count",
+      "samples": [
+        {"timestamp": "2024-01-29T00:00:00Z", "value": 12500, "unit": "requests/min"},
+        {"timestamp": "2024-01-29T01:00:00Z", "value": 9800, "unit": "requests/min"},
+        {"timestamp": "2024-01-29T02:00:00Z", "value": 6500, "unit": "requests/min"},
+        {"timestamp": "2024-01-29T03:00:00Z", "value": 4200, "unit": "requests/min"},
+        {"timestamp": "2024-01-29T04:00:00Z", "value": 18500, "unit": "requests/min"},
+        {"timestamp": "2024-01-29T05:00:00Z", "value": 32000, "unit": "requests/min"},
+        {"timestamp": "2024-01-29T06:00:00Z", "value": 45800, "unit": "requests/min"},
+        {"timestamp": "2024-01-29T07:00:00Z", "value": 58900, "unit": "requests/min"},
+        {"timestamp": "2024-01-29T08:00:00Z", "value": 72500, "unit": "requests/min"},
+        {"timestamp": "2024-01-29T09:00:00Z", "value": 84200, "unit": "requests/min"}
+      ]
+    },
+    {
+      "ci_id": "ci-lb-001",
+      "metric_name": "error_rate",
+      "samples": [
+        {"timestamp": "2024-01-29T00:00:00Z", "value": 0.02, "unit": "percent"},
+        {"timestamp": "2024-01-29T01:00:00Z", "value": 0.01, "unit": "percent"},
+        {"timestamp": "2024-01-29T02:00:00Z", "value": 0.01, "unit": "percent"},
+        {"timestamp": "2024-01-29T03:00:00Z", "value": 0.02, "unit": "percent"},
+        {"timestamp": "2024-01-29T04:00:00Z", "value": 0.03, "unit": "percent"},
+        {"timestamp": "2024-01-29T05:00:00Z", "value": 0.05, "unit": "percent"},
+        {"timestamp": "2024-01-29T06:00:00Z", "value": 0.08, "unit": "percent"},
+        {"timestamp": "2024-01-29T07:00:00Z", "value": 0.12, "unit": "percent"},
+        {"timestamp": "2024-01-29T08:00:00Z", "value": 0.15, "unit": "percent"},
+        {"timestamp": "2024-01-29T09:00:00Z", "value": 0.18, "unit": "percent"}
+      ]
+    }
+  ]
+}
